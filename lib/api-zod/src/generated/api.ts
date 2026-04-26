@@ -16,7 +16,7 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Returns predicted crop yield based on agricultural inputs
+ * Returns predicted crop yield, dashboard signals and smart insights based on agricultural inputs
  * @summary Predict crop yield
  */
 export const predictYieldBodyAreaMin = 0.1;
@@ -57,4 +57,48 @@ export const PredictYieldResponse = zod.object({
   }),
   crop: zod.string(),
   area: zod.number(),
+  soilQualityStatus: zod
+    .enum(["Excellent", "Good", "Average", "Poor"])
+    .describe("Qualitative soil rating for the chosen soil type and crop"),
+  weatherCondition: zod
+    .enum(["Favorable", "Moderate", "Harsh"])
+    .describe("Combined weather rating from rainfall and temperature"),
+  riskLevel: zod
+    .enum(["Low", "Medium", "High"])
+    .describe("Overall risk level for the predicted yield"),
+  recommendedCrop: zod
+    .string()
+    .describe("Crop best suited to the provided field conditions"),
+  farmingSuggestion: zod
+    .string()
+    .describe("Short, actionable farming suggestion"),
+  improvementTip: zod
+    .string()
+    .describe("Specific tip to improve the predicted yield"),
+  yieldVsRainfall: zod
+    .array(
+      zod.object({
+        rainfall: zod.number().describe("Rainfall in mm"),
+        yield: zod
+          .number()
+          .describe("Estimated yield (kg) at this rainfall level"),
+      }),
+    )
+    .describe(
+      "Yield projection across a sweep of rainfall values for the same field",
+    ),
+  cropComparison: zod
+    .array(
+      zod.object({
+        crop: zod.string(),
+        yield: zod
+          .number()
+          .describe(
+            "Estimated yield (kg) for this crop using the same field conditions",
+          ),
+      }),
+    )
+    .describe(
+      "Estimated yield for each supported crop given the same field conditions",
+    ),
 });

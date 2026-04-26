@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./cropComparisonPoint";
 export * from "./healthStatus";
 export * from "./predictionRequest";
 export * from "./predictionRequestCrop";
@@ -13,3 +14,7 @@ export * from "./predictionRequestSoilType";
 export * from "./predictionResponse";
 export * from "./predictionResponseBreakdown";
 export * from "./predictionResponseMessage";
+export * from "./predictionResponseRiskLevel";
+export * from "./predictionResponseSoilQualityStatus";
+export * from "./predictionResponseWeatherCondition";
+export * from "./yieldVsRainfallPoint";

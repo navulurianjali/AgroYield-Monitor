@@ -31,7 +31,7 @@ paths:
       operationId: predictYield
       tags: [prediction]
       summary: Predict crop yield
-      description: Returns predicted crop yield based on agricultural inputs
+      description: Returns predicted crop yield, dashboard signals and smart insights based on agricultural inputs
       requestBody:
         required: true
         content:
@@ -80,6 +80,25 @@ components:
         - soilType
         - rainfall
         - temperature
+    YieldVsRainfallPoint:
+      type: object
+      properties:
+        rainfall:
+          type: number
+          description: Rainfall in mm
+        yield:
+          type: number
+          description: Estimated yield (kg) at this rainfall level
+      required: [rainfall, yield]
+    CropComparisonPoint:
+      type: object
+      properties:
+        crop:
+          type: string
+        yield:
+          type: number
+          description: Estimated yield (kg) for this crop using the same field conditions
+      required: [crop, yield]
     PredictionResponse:
       type: object
       properties:
@@ -114,6 +133,37 @@ components:
           type: string
         area:
           type: number
+        soilQualityStatus:
+          type: string
+          enum: [Excellent, Good, Average, Poor]
+          description: Qualitative soil rating for the chosen soil type and crop
+        weatherCondition:
+          type: string
+          enum: [Favorable, Moderate, Harsh]
+          description: Combined weather rating from rainfall and temperature
+        riskLevel:
+          type: string
+          enum: [Low, Medium, High]
+          description: Overall risk level for the predicted yield
+        recommendedCrop:
+          type: string
+          description: Crop best suited to the provided field conditions
+        farmingSuggestion:
+          type: string
+          description: Short, actionable farming suggestion
+        improvementTip:
+          type: string
+          description: Specific tip to improve the predicted yield
+        yieldVsRainfall:
+          type: array
+          description: Yield projection across a sweep of rainfall values for the same field
+          items:
+            $ref: "#/components/schemas/YieldVsRainfallPoint"
+        cropComparison:
+          type: array
+          description: Estimated yield for each supported crop given the same field conditions
+          items:
+            $ref: "#/components/schemas/CropComparisonPoint"
       required:
         - predictedYield
         - message
@@ -121,3 +171,11 @@ components:
         - breakdown
         - crop
         - area
+        - soilQualityStatus
+        - weatherCondition
+        - riskLevel
+        - recommendedCrop
+        - farmingSuggestion
+        - improvementTip
+        - yieldVsRainfall
+        - cropComparison

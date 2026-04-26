@@ -108,7 +108,7 @@ export function useHealthCheck<
 }
 
 /**
- * Returns predicted crop yield based on agricultural inputs
+ * Returns predicted crop yield, dashboard signals and smart insights based on agricultural inputs
  * @summary Predict crop yield
  */
 export const getPredictYieldUrl = () => {

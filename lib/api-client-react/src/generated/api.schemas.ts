@@ -45,6 +45,19 @@ export interface PredictionRequest {
   temperature: number;
 }
 
+export interface YieldVsRainfallPoint {
+  /** Rainfall in mm */
+  rainfall: number;
+  /** Estimated yield (kg) at this rainfall level */
+  yield: number;
+}
+
+export interface CropComparisonPoint {
+  crop: string;
+  /** Estimated yield (kg) for this crop using the same field conditions */
+  yield: number;
+}
+
 export type PredictionResponseMessage =
   (typeof PredictionResponseMessage)[keyof typeof PredictionResponseMessage];
 
@@ -61,6 +74,43 @@ export type PredictionResponseBreakdown = {
   temperatureBonus: number;
 };
 
+/**
+ * Qualitative soil rating for the chosen soil type and crop
+ */
+export type PredictionResponseSoilQualityStatus =
+  (typeof PredictionResponseSoilQualityStatus)[keyof typeof PredictionResponseSoilQualityStatus];
+
+export const PredictionResponseSoilQualityStatus = {
+  Excellent: "Excellent",
+  Good: "Good",
+  Average: "Average",
+  Poor: "Poor",
+} as const;
+
+/**
+ * Combined weather rating from rainfall and temperature
+ */
+export type PredictionResponseWeatherCondition =
+  (typeof PredictionResponseWeatherCondition)[keyof typeof PredictionResponseWeatherCondition];
+
+export const PredictionResponseWeatherCondition = {
+  Favorable: "Favorable",
+  Moderate: "Moderate",
+  Harsh: "Harsh",
+} as const;
+
+/**
+ * Overall risk level for the predicted yield
+ */
+export type PredictionResponseRiskLevel =
+  (typeof PredictionResponseRiskLevel)[keyof typeof PredictionResponseRiskLevel];
+
+export const PredictionResponseRiskLevel = {
+  Low: "Low",
+  Medium: "Medium",
+  High: "High",
+} as const;
+
 export interface PredictionResponse {
   /** Predicted yield in kilograms */
   predictedYield: number;
@@ -74,4 +124,20 @@ export interface PredictionResponse {
   breakdown: PredictionResponseBreakdown;
   crop: string;
   area: number;
+  /** Qualitative soil rating for the chosen soil type and crop */
+  soilQualityStatus: PredictionResponseSoilQualityStatus;
+  /** Combined weather rating from rainfall and temperature */
+  weatherCondition: PredictionResponseWeatherCondition;
+  /** Overall risk level for the predicted yield */
+  riskLevel: PredictionResponseRiskLevel;
+  /** Crop best suited to the provided field conditions */
+  recommendedCrop: string;
+  /** Short, actionable farming suggestion */
+  farmingSuggestion: string;
+  /** Specific tip to improve the predicted yield */
+  improvementTip: string;
+  /** Yield projection across a sweep of rainfall values for the same field */
+  yieldVsRainfall: YieldVsRainfallPoint[];
+  /** Estimated yield for each supported crop given the same field conditions */
+  cropComparison: CropComparisonPoint[];
 }

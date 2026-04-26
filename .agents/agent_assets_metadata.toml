@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "8J4cU1W6K_uGRNuM-G2Dp"
+uri = "file://artifacts/agroyield/public/farm-bg.jpg"
+type = "image"
+title = "lush green farm field aerial morning light"
