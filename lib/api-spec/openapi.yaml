@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: prediction
+    description: Crop yield prediction
 paths:
   /healthz:
     get:
@@ -24,6 +26,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /predict:
+    post:
+      operationId: predictYield
+      tags: [prediction]
+      summary: Predict crop yield
+      description: Returns predicted crop yield based on agricultural inputs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictionRequest"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +54,70 @@ components:
           type: string
       required:
         - status
-
+    PredictionRequest:
+      type: object
+      properties:
+        crop:
+          type: string
+          enum: [Rice, Wheat, Maize, Cotton]
+        area:
+          type: number
+          minimum: 0.1
+          description: Area in acres
+        soilType:
+          type: string
+          enum: [Sandy, Clay, Loamy]
+        rainfall:
+          type: number
+          minimum: 0
+          description: Rainfall in mm
+        temperature:
+          type: number
+          description: Temperature in Celsius
+      required:
+        - crop
+        - area
+        - soilType
+        - rainfall
+        - temperature
+    PredictionResponse:
+      type: object
+      properties:
+        predictedYield:
+          type: number
+          description: Predicted yield in kilograms
+        message:
+          type: string
+          enum: ["Good conditions", "Moderate conditions", "Poor conditions"]
+        score:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: Condition score (0-100) for visual feedback
+        breakdown:
+          type: object
+          properties:
+            baseYield:
+              type: number
+            rainfallBonus:
+              type: number
+            soilBonus:
+              type: number
+            temperatureBonus:
+              type: number
+          required:
+            - baseYield
+            - rainfallBonus
+            - soilBonus
+            - temperatureBonus
+        crop:
+          type: string
+        area:
+          type: number
+      required:
+        - predictedYield
+        - message
+        - score
+        - breakdown
+        - crop
+        - area

@@ -16,6 +16,12 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+- `agroyield` (`/`) — AgroYield: Smart Crop Yield Prediction. React + Vite frontend with framer-motion animations, glassmorphism UI, and a green/yellow agriculture palette. Calls the shared API server's `POST /api/predict` for rule-based yield predictions.
+- `api-server` (`/api`) — Express 5 API. Adds `POST /predict` (rule-based: base = area × 100, +20% if rainfall > 200, +15% if Loamy soil, +10% if 20°C ≤ temp ≤ 30°C).
+- `mockup-sandbox` (`/__mockup`) — design sandbox.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

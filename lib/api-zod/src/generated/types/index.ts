@@ -7,3 +7,9 @@
  */
 
 export * from "./healthStatus";
+export * from "./predictionRequest";
+export * from "./predictionRequestCrop";
+export * from "./predictionRequestSoilType";
+export * from "./predictionResponse";
+export * from "./predictionResponseBreakdown";
+export * from "./predictionResponseMessage";

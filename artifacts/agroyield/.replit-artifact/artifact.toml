@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AgroYield"
+version = "1.0.0"
+id = "artifacts/agroyield"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22043
+
+[services.development]
+run = "pnpm --filter @workspace/agroyield run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/agroyield", "run", "build" ]
+publicDir = "artifacts/agroyield/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22043"
+BASE_PATH = "/"

@@ -8,3 +8,70 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type PredictionRequestCrop =
+  (typeof PredictionRequestCrop)[keyof typeof PredictionRequestCrop];
+
+export const PredictionRequestCrop = {
+  Rice: "Rice",
+  Wheat: "Wheat",
+  Maize: "Maize",
+  Cotton: "Cotton",
+} as const;
+
+export type PredictionRequestSoilType =
+  (typeof PredictionRequestSoilType)[keyof typeof PredictionRequestSoilType];
+
+export const PredictionRequestSoilType = {
+  Sandy: "Sandy",
+  Clay: "Clay",
+  Loamy: "Loamy",
+} as const;
+
+export interface PredictionRequest {
+  crop: PredictionRequestCrop;
+  /**
+   * Area in acres
+   * @minimum 0.1
+   */
+  area: number;
+  soilType: PredictionRequestSoilType;
+  /**
+   * Rainfall in mm
+   * @minimum 0
+   */
+  rainfall: number;
+  /** Temperature in Celsius */
+  temperature: number;
+}
+
+export type PredictionResponseMessage =
+  (typeof PredictionResponseMessage)[keyof typeof PredictionResponseMessage];
+
+export const PredictionResponseMessage = {
+  Good_conditions: "Good conditions",
+  Moderate_conditions: "Moderate conditions",
+  Poor_conditions: "Poor conditions",
+} as const;
+
+export type PredictionResponseBreakdown = {
+  baseYield: number;
+  rainfallBonus: number;
+  soilBonus: number;
+  temperatureBonus: number;
+};
+
+export interface PredictionResponse {
+  /** Predicted yield in kilograms */
+  predictedYield: number;
+  message: PredictionResponseMessage;
+  /**
+   * Condition score (0-100) for visual feedback
+   * @minimum 0
+   * @maximum 100
+   */
+  score: number;
+  breakdown: PredictionResponseBreakdown;
+  crop: string;
+  area: number;
+}

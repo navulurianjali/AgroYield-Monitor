@@ -14,3 +14,47 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns predicted crop yield based on agricultural inputs
+ * @summary Predict crop yield
+ */
+export const predictYieldBodyAreaMin = 0.1;
+
+export const predictYieldBodyRainfallMin = 0;
+
+export const PredictYieldBody = zod.object({
+  crop: zod.enum(["Rice", "Wheat", "Maize", "Cotton"]),
+  area: zod.number().min(predictYieldBodyAreaMin).describe("Area in acres"),
+  soilType: zod.enum(["Sandy", "Clay", "Loamy"]),
+  rainfall: zod
+    .number()
+    .min(predictYieldBodyRainfallMin)
+    .describe("Rainfall in mm"),
+  temperature: zod.number().describe("Temperature in Celsius"),
+});
+
+export const predictYieldResponseScoreMin = 0;
+export const predictYieldResponseScoreMax = 100;
+
+export const PredictYieldResponse = zod.object({
+  predictedYield: zod.number().describe("Predicted yield in kilograms"),
+  message: zod.enum([
+    "Good conditions",
+    "Moderate conditions",
+    "Poor conditions",
+  ]),
+  score: zod
+    .number()
+    .min(predictYieldResponseScoreMin)
+    .max(predictYieldResponseScoreMax)
+    .describe("Condition score (0-100) for visual feedback"),
+  breakdown: zod.object({
+    baseYield: zod.number(),
+    rainfallBonus: zod.number(),
+    soilBonus: zod.number(),
+    temperatureBonus: zod.number(),
+  }),
+  crop: zod.string(),
+  area: zod.number(),
+});

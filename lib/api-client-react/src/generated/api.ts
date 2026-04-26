@@ -5,18 +5,25 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  HealthStatus,
+  PredictionRequest,
+  PredictionResponse,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +106,90 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Returns predicted crop yield based on agricultural inputs
+ * @summary Predict crop yield
+ */
+export const getPredictYieldUrl = () => {
+  return `/api/predict`;
+};
+
+export const predictYield = async (
+  predictionRequest: PredictionRequest,
+  options?: RequestInit,
+): Promise<PredictionResponse> => {
+  return customFetch<PredictionResponse>(getPredictYieldUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(predictionRequest),
+  });
+};
+
+export const getPredictYieldMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof predictYield>>,
+    TError,
+    { data: BodyType<PredictionRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof predictYield>>,
+  TError,
+  { data: BodyType<PredictionRequest> },
+  TContext
+> => {
+  const mutationKey = ["predictYield"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof predictYield>>,
+    { data: BodyType<PredictionRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return predictYield(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PredictYieldMutationResult = NonNullable<
+  Awaited<ReturnType<typeof predictYield>>
+>;
+export type PredictYieldMutationBody = BodyType<PredictionRequest>;
+export type PredictYieldMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Predict crop yield
+ */
+export const usePredictYield = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof predictYield>>,
+    TError,
+    { data: BodyType<PredictionRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof predictYield>>,
+  TError,
+  { data: BodyType<PredictionRequest> },
+  TContext
+> => {
+  return useMutation(getPredictYieldMutationOptions(options));
+};

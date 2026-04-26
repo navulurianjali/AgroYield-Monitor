@@ -1,0 +1,105 @@
+Build a full-stack web application called "AgroYield – Crop Yield Prediction System".
+
+Tech stack:
+- Frontend: React (Vite) with Tailwind CSS
+- Backend: Python Flask API
+- No database needed (use in-memory logic)
+
+Overall goal:
+A clean, modern, responsive, animated website where farmers/users can enter agricultural data and get a predicted crop yield with insights.
+
+-----------------------------
+🎯 FEATURES TO IMPLEMENT
+-----------------------------
+
+1. Landing Page:
+- Modern UI with gradient background (green/agriculture theme)
+- Title: "AgroYield – Smart Crop Yield Prediction"
+- Subtitle explaining purpose
+- Animated button: "Start Prediction"
+- Smooth scroll / page transition
+
+2. Prediction Page (Main Feature):
+Create a form with the following inputs:
+- Crop Name (dropdown: Rice, Wheat, Maize, Cotton)
+- Area (in acres)
+- Soil Type (dropdown: Sandy, Clay, Loamy)
+- Rainfall (mm)
+- Temperature (°C)
+
+- Use clean cards, shadows, rounded UI
+- Add subtle animations (hover, fade-in)
+
+3. Prediction Logic (Backend - Flask API):
+Create an endpoint: POST /predict
+
+Use simple rule-based logic (no ML needed):
+- Base yield = area * 100
+- If rainfall > 200 → +20%
+- If soil = Loamy → +15%
+- If temperature between 20–30 → +10%
+Return:
+{
+  predicted_yield: value,
+  message: "Good conditions" or "Moderate conditions" or "Poor conditions"
+}
+
+4. Result Display:
+- Show predicted yield in big bold text
+- Show condition message
+- Add animated progress bar or highlight card
+- Add “Try Again” button
+
+5. UI/UX Requirements:
+- Fully responsive (mobile + desktop)
+- Smooth animations (Framer Motion or CSS transitions)
+- Clean spacing and modern typography
+- Use icons where needed
+- Use color palette: green, white, soft yellow
+
+6. Folder Structure:
+- frontend (React app)
+- backend (Flask app)
+
+7. API Integration:
+- Connect frontend form to Flask backend using fetch/axios
+- Show loading spinner while predicting
+
+8. Error Handling:
+- Validate inputs
+- Show user-friendly error messages
+
+9. Styling:
+- Use Tailwind CSS
+- Add gradients, glassmorphism cards, hover effects
+
+10. Extra (Important for internship level):
+- Add a small “About Project” section
+- Add footer with your name and project title
+
+-----------------------------
+📦 DEPLOYMENT READY
+-----------------------------
+- Ensure project runs with:
+  Frontend: npm install + npm run dev
+  Backend: python app.py
+
+- Keep code clean and well structured
+- Add README.md with:
+  - Project title
+  - Features
+  - How to run locally
+
+-----------------------------
+🎨 DESIGN GOAL
+-----------------------------
+Make it look like a modern startup product:
+- Smooth animations
+- Professional UI
+- Not basic/plain
+
+-----------------------------
+IMPORTANT:
+- Do NOT make it overly complex
+- Keep code readable and organized
+- Ensure everything works correctly on first run
