@@ -1,0 +1,41 @@
+"I'm building AgroYield, a yield monitoring web app for Indian farmers. Please enhance the entire app by adding all the following features together in one cohesive, modern design:
+
+🎨 UI/UX REDESIGN:
+Redesign the full app with a mobile-first, modern look using a green and earthy color palette (#2d6a4f, #52b788, #f4a261 accents). Add a personalized welcome banner with the farmer's name and today's date. Add a top quick-stats row showing: total crops tracked, last yield recorded, current weather summary, and a daily farming tip. Add smooth hover animations and card transitions throughout. Use clean sans-serif fonts (Inter or Poppins). Make the navbar include a logo, nav links, and a language switcher dropdown.
+
+🤖 AI CROP ADVISOR CHATBOT (Claude API):
+Add a floating chatbot button (bottom-right corner) that opens a chat drawer. Connect it to the Anthropic Claude API (claude-sonnet-4-20250514). The chatbot should act as an expert Indian agricultural advisor. It should answer questions like "Why is my tomato yield low?", "What fertilizer is best for rice in red soil?", "When should I sow groundnuts in Tamil Nadu?". The system prompt should be: "You are an expert agricultural advisor for Indian farmers. Answer farming questions clearly and practically. Focus on crops grown in India. Keep answers short and actionable. Support both English and Tamil." Show a typing indicator while waiting for response.
+
+🌦️ HYPERLOCAL WEATHER WIDGET:
+Use the browser's geolocation API to detect the farmer's location and fetch a 7-day weather forecast using the OpenWeatherMap free API. Display temperature, rainfall, humidity, and wind speed for each day. Below the forecast, show smart crop-specific alerts like: "Heavy rain expected — delay pesticide spraying", "High heat alert — increase irrigation", "Good conditions for sowing this week". Show this as a card on the dashboard.
+
+📊 YIELD HISTORY & COMPARISON CHARTS:
+Add a "Yield History" section where farmers can log: crop name, season (Kharif/Rabi/Zaid), year, land area in acres, and total yield in kg. Display a bar chart comparing yields across seasons and years using Recharts. Add a "Yield Goal" feature where the farmer sets a target yield — show a progress bar tracking actual vs target. Highlight the best season in green and worst in red.
+
+🪲 CROP DISEASE & PEST ALERT PANEL:
+Add a "Crop Health" page. Farmer selects their crop (rice, wheat, cotton, tomato, onion, groundnut, sugarcane, maize) and their state. Based on the current month and crop, show a list of common diseases and pests likely to affect them right now. Each alert should have: name, symptoms, severity badge (Low/Medium/High in color), and both organic and chemical remedies. Use card layout with icons.
+
+💰 LIVE MARKET PRICE TRACKER:
+Add a "Market Prices" tab. Show today's mandi prices for at least 10 major Indian crops (rice, wheat, tomato, onion, potato, cotton, maize, soybean, groundnut, sugarcane). If a live API isn't available, use realistic mock data with a "Last updated" timestamp and a manual refresh button. Show a 7-day price trend line chart for each crop using Recharts. Highlight with a green arrow if price is rising, red if falling. Add a "Best time to sell" suggestion below each crop.
+
+🧮 INPUT COST vs PROFIT CALCULATOR:
+Add a calculator page where the farmer enters: crop name, land area (acres), seed cost (₹), fertilizer cost (₹), pesticide cost (₹), labor cost (₹), irrigation cost (₹), and transport cost (₹). The app calculates: total input cost, estimated yield based on national average yield per acre for that crop, expected revenue at current market price, and net profit or loss. Show results in a summary card with a pie chart breaking down costs by category. Add a "Save Calculation" button to store it in history.
+
+📅 CROP CALENDAR & SOWING PLANNER:
+Add a "Crop Calendar" page. Farmer selects crop and state (all Indian states supported). Display a visual horizontal timeline showing: best sowing window, first fertilizer dose, second fertilizer dose, irrigation schedule, pest monitoring window, flowering stage, and estimated harvest date. Color-code each activity (green for sowing, blue for irrigation, orange for fertilizer, red for pest alert). Add a "Set Reminder" button for each milestone.
+
+🌐 MULTILINGUAL SUPPORT:
+Add a language toggle in the navbar supporting English, Tamil, Telugu, and Hindi. Store all UI text in a JSON i18n object and switch all labels, buttons, headings, and descriptions when the language changes. Save the farmer's language preference to localStorage. Default to English but auto-detect from browser locale if Tamil Nadu or Andhra/Telangana region is detected.
+
+📋 FARMER PROFILE & LAND MANAGEMENT:
+Add a simple farmer profile page where they can enter: name, state, district, total land area, soil type (red/black/alluvial/sandy/loamy), primary crops grown, and irrigation type (rainfed/drip/canal/borewell). This profile data should personalize the chatbot responses, crop calendar, disease alerts, and market suggestions throughout the app.
+
+📱 GENERAL REQUIREMENTS:
+
+Fully mobile responsive (works well on Android phones with small screens)
+All data that can be saved locally should use localStorage
+Show loading spinners and skeleton screens while data loads
+All error states should show friendly messages in the farmer's selected language
+Use React with functional components and hooks
+Keep the codebase clean with separate components for each feature
+The overall feel should be trustworthy, simple, and easy to use for a farmer with basic smartphone literacy"
