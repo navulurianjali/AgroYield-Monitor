@@ -26,20 +26,12 @@ export interface PredictionResponse {
   breakdown: PredictionResponseBreakdown;
   crop: string;
   area: number;
-  /** Qualitative soil rating for the chosen soil type and crop */
   soilQualityStatus: PredictionResponseSoilQualityStatus;
-  /** Combined weather rating from rainfall and temperature */
   weatherCondition: PredictionResponseWeatherCondition;
-  /** Overall risk level for the predicted yield */
   riskLevel: PredictionResponseRiskLevel;
-  /** Crop best suited to the provided field conditions */
   recommendedCrop: string;
-  /** Short, actionable farming suggestion */
   farmingSuggestion: string;
-  /** Specific tip to improve the predicted yield */
   improvementTip: string;
-  /** Yield projection across a sweep of rainfall values for the same field */
   yieldVsRainfall: YieldVsRainfallPoint[];
-  /** Estimated yield for each supported crop given the same field conditions */
   cropComparison: CropComparisonPoint[];
 }

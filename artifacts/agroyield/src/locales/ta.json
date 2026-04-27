@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "முகப்பு",
+    "advisor": "ஆலோசகர்",
+    "weather": "வானிலை",
+    "market": "சந்தை",
+    "more": "மேலும்",
+    "history": "வரலாறு",
+    "calculator": "கால்குலேட்டர்",
+    "calendar": "நாள்காட்டி",
+    "alerts": "எச்சரிக்கைகள்"
+  },
+  "home": {
+    "greeting": "வரவேற்கிறோம், {name}",
+    "greeting_fallback": "AgroYield க்கு வரவேற்கிறோம்",
+    "acres_tracked": "கண்காணிக்கப்படும் ஏக்கர்",
+    "last_yield": "கடைசி கணித்த மகசூல்",
+    "temp": "வெப்பநிலை",
+    "active_alerts": "செயலில் உள்ள எச்சரிக்கைகள்",
+    "predict_yield": "மகசூலை கணி",
+    "crop_advisor": "பயிர் ஆலோசகர்",
+    "weather_forecast": "வானிலை முன்னறிவிப்பு",
+    "market_prices": "சந்தை விலைகள்"
+  },
+  "predict": {
+    "title": "புதிய கணிப்பு",
+    "submit": "மகசூலை கணி"
+  }
+}

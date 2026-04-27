@@ -1,5 +1,10 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "X-PHPVKTcvIA9d08RHI_H"
+uri = "file://artifacts/agroyield/src/assets/hero-banner.png"
+type = "image"
+title = "stylised farmer at sunrise"
 
 [[outputs]]
 id = "8J4cU1W6K_uGRNuM-G2Dp"

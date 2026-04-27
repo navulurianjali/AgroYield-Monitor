@@ -57,48 +57,149 @@ export const PredictYieldResponse = zod.object({
   }),
   crop: zod.string(),
   area: zod.number(),
-  soilQualityStatus: zod
-    .enum(["Excellent", "Good", "Average", "Poor"])
-    .describe("Qualitative soil rating for the chosen soil type and crop"),
-  weatherCondition: zod
-    .enum(["Favorable", "Moderate", "Harsh"])
-    .describe("Combined weather rating from rainfall and temperature"),
-  riskLevel: zod
-    .enum(["Low", "Medium", "High"])
-    .describe("Overall risk level for the predicted yield"),
-  recommendedCrop: zod
-    .string()
-    .describe("Crop best suited to the provided field conditions"),
-  farmingSuggestion: zod
-    .string()
-    .describe("Short, actionable farming suggestion"),
-  improvementTip: zod
-    .string()
-    .describe("Specific tip to improve the predicted yield"),
-  yieldVsRainfall: zod
-    .array(
-      zod.object({
-        rainfall: zod.number().describe("Rainfall in mm"),
-        yield: zod
-          .number()
-          .describe("Estimated yield (kg) at this rainfall level"),
-      }),
-    )
-    .describe(
-      "Yield projection across a sweep of rainfall values for the same field",
-    ),
-  cropComparison: zod
-    .array(
-      zod.object({
-        crop: zod.string(),
-        yield: zod
-          .number()
-          .describe(
-            "Estimated yield (kg) for this crop using the same field conditions",
-          ),
-      }),
-    )
-    .describe(
-      "Estimated yield for each supported crop given the same field conditions",
-    ),
+  soilQualityStatus: zod.enum(["Excellent", "Good", "Average", "Poor"]),
+  weatherCondition: zod.enum(["Favorable", "Moderate", "Harsh"]),
+  riskLevel: zod.enum(["Low", "Medium", "High"]),
+  recommendedCrop: zod.string(),
+  farmingSuggestion: zod.string(),
+  improvementTip: zod.string(),
+  yieldVsRainfall: zod.array(
+    zod.object({
+      rainfall: zod.number().describe("Rainfall in mm"),
+      yield: zod
+        .number()
+        .describe("Estimated yield (kg) at this rainfall level"),
+    }),
+  ),
+  cropComparison: zod.array(
+    zod.object({
+      crop: zod.string(),
+      yield: zod
+        .number()
+        .describe(
+          "Estimated yield (kg) for this crop using the same field conditions",
+        ),
+    }),
+  ),
+});
+
+/**
+ * Returns hyperlocal weather data based on lat/lon plus crop-aware alerts
+ * @summary Get current weather and 7-day forecast
+ */
+export const GetWeatherQueryParams = zod.object({
+  lat: zod.coerce.number(),
+  lon: zod.coerce.number(),
+  crop: zod.coerce.string().optional(),
+});
+
+export const GetWeatherResponse = zod.object({
+  location: zod.string(),
+  current: zod.object({
+    temp: zod.number(),
+    condition: zod.string(),
+    icon: zod.string(),
+    humidity: zod.number(),
+    windSpeed: zod.number(),
+    rainfallToday: zod.number(),
+  }),
+  forecast: zod.array(
+    zod.object({
+      date: zod.string().describe("ISO date (YYYY-MM-DD)"),
+      label: zod.string().describe("Human-friendly day label (e.g. Mon, Tue)"),
+      tempMin: zod.number(),
+      tempMax: zod.number(),
+      rainfall: zod.number().describe("Total rainfall (mm) for the day"),
+      humidity: zod.number(),
+      windSpeed: zod.number().describe("Wind speed (m\/s)"),
+      condition: zod
+        .string()
+        .describe('Short text condition (e.g. \"light rain\")'),
+      icon: zod.string().describe("OpenWeatherMap icon code"),
+    }),
+  ),
+  alerts: zod.array(
+    zod.object({
+      title: zod.string(),
+      message: zod.string(),
+      severity: zod.enum(["info", "warning", "danger"]),
+    }),
+  ),
+});
+
+/**
+ * @summary List all conversations
+ */
+export const ListAnthropicConversationsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListAnthropicConversationsResponse = zod.array(
+  ListAnthropicConversationsResponseItem,
+);
+
+/**
+ * @summary Create a new conversation
+ */
+export const CreateAnthropicConversationBody = zod.object({
+  title: zod.string(),
+});
+
+/**
+ * @summary Get conversation with messages
+ */
+export const GetAnthropicConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetAnthropicConversationResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+  messages: zod.array(
+    zod.object({
+      id: zod.number(),
+      conversationId: zod.number(),
+      role: zod.string(),
+      content: zod.string(),
+      createdAt: zod.coerce.date(),
+    }),
+  ),
+});
+
+/**
+ * @summary Delete a conversation
+ */
+export const DeleteAnthropicConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List messages in a conversation
+ */
+export const ListAnthropicMessagesParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const ListAnthropicMessagesResponseItem = zod.object({
+  id: zod.number(),
+  conversationId: zod.number(),
+  role: zod.string(),
+  content: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListAnthropicMessagesResponse = zod.array(
+  ListAnthropicMessagesResponseItem,
+);
+
+/**
+ * @summary Send a message and receive an AI response (SSE stream)
+ */
+export const SendAnthropicMessageParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const SendAnthropicMessageBody = zod.object({
+  content: zod.string(),
 });

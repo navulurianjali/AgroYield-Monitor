@@ -45,47 +45,43 @@
 }
 
 :root {
-  --background: 142 10% 98%;
-  --foreground: 142 50% 10%;
+  /* Earthy light palette */
+  /* Background: warm paper #fcf9f2 -> 40 40% 97% */
+  --background: 40 40% 97%;
+  /* Foreground: Deepest green #1b2e24 -> 148 26% 14% */
+  --foreground: 148 26% 14%;
 
-  --border: 142 20% 90%;
+  --border: 40 20% 90%;
+  --input: 40 20% 90%;
 
+  /* Card: white with a slight warm tint #ffffff */
   --card: 0 0% 100%;
-  --card-foreground: 142 50% 10%;
-  --card-border: 142 20% 90%;
-
-  --sidebar: 142 20% 96%;
-  --sidebar-foreground: 142 50% 20%;
-  --sidebar-border: 142 20% 90%;
-  --sidebar-primary: 142 70% 30%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 142 20% 90%;
-  --sidebar-accent-foreground: 142 50% 15%;
-  --sidebar-ring: 142 70% 30%;
+  --card-foreground: 148 26% 14%;
+  --card-border: 40 20% 90%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 142 50% 10%;
-  --popover-border: 142 20% 90%;
+  --popover-foreground: 148 26% 14%;
+  --popover-border: 40 20% 90%;
 
-  /* Fresh green primary */
-  --primary: 142 60% 35%;
-  --primary-foreground: 0 0% 100%;
+  /* Primary: Deep forest green #2d6a4f -> 154 40% 30% */
+  --primary: 154 40% 30%;
+  --primary-foreground: 40 40% 97%;
 
-  /* Sun warm yellow */
-  --secondary: 45 90% 55%;
-  --secondary-foreground: 142 80% 15%;
+  /* Secondary: Fresh shoot green #52b788 -> 152 41% 52% */
+  --secondary: 152 41% 52%;
+  --secondary-foreground: 148 26% 14%;
 
-  --muted: 142 15% 94%;
-  --muted-foreground: 142 20% 40%;
+  /* Accent: Warm earth orange #f4a261 -> 27 87% 67% */
+  --accent: 27 87% 67%;
+  --accent-foreground: 148 26% 14%;
 
-  --accent: 45 90% 55%;
-  --accent-foreground: 142 80% 15%;
+  --muted: 40 30% 92%;
+  --muted-foreground: 148 15% 45%;
 
   --destructive: 0 70% 50%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 142 20% 88%;
-  --ring: 142 60% 35%;
+  --ring: 154 40% 30%;
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
@@ -94,45 +90,28 @@
 }
 
 .dark {
-  --background: 142 50% 5%;
-  --foreground: 142 20% 98%;
-
-  --border: 142 30% 20%;
-
-  --card: 142 50% 10%;
-  --card-foreground: 142 20% 98%;
-  --card-border: 142 30% 20%;
-
-  --sidebar: 142 50% 10%;
-  --sidebar-foreground: 142 20% 98%;
-  --sidebar-border: 142 30% 20%;
-  --sidebar-primary: 142 60% 45%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 142 30% 20%;
-  --sidebar-accent-foreground: 142 20% 98%;
-  --sidebar-ring: 142 60% 45%;
-
-  --popover: 142 50% 10%;
-  --popover-foreground: 142 20% 98%;
-  --popover-border: 142 30% 20%;
-
-  --primary: 142 60% 45%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 45 80% 55%;
-  --secondary-foreground: 142 80% 15%;
-
-  --muted: 142 40% 15%;
-  --muted-foreground: 142 20% 70%;
-
-  --accent: 45 80% 55%;
-  --accent-foreground: 142 80% 15%;
-
-  --destructive: 0 60% 50%;
+  /* Same palette for dark mode to disable dark mode effectively */
+  --background: 40 40% 97%;
+  --foreground: 148 26% 14%;
+  --border: 40 20% 90%;
+  --input: 40 20% 90%;
+  --card: 0 0% 100%;
+  --card-foreground: 148 26% 14%;
+  --card-border: 40 20% 90%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 148 26% 14%;
+  --popover-border: 40 20% 90%;
+  --primary: 154 40% 30%;
+  --primary-foreground: 40 40% 97%;
+  --secondary: 152 41% 52%;
+  --secondary-foreground: 148 26% 14%;
+  --accent: 27 87% 67%;
+  --accent-foreground: 148 26% 14%;
+  --muted: 40 30% 92%;
+  --muted-foreground: 148 15% 45%;
+  --destructive: 0 70% 50%;
   --destructive-foreground: 0 0% 100%;
-
-  --input: 142 40% 25%;
-  --ring: 142 60% 45%;
+  --ring: 154 40% 30%;
 }
 
 @layer base {

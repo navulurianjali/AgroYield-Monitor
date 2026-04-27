@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "मुख्य पृष्ठ",
+    "advisor": "सलाहकार",
+    "weather": "मौसम",
+    "market": "बाज़ार",
+    "more": "अधिक",
+    "history": "इतिहास",
+    "calculator": "कैलकुलेटर",
+    "calendar": "कैलेंडर",
+    "alerts": "अलर्ट"
+  },
+  "home": {
+    "greeting": "नमस्ते, {name}",
+    "greeting_fallback": "AgroYield में आपका स्वागत है",
+    "acres_tracked": "ट्रैक किए गए एकड़",
+    "last_yield": "पिछली अनुमानित उपज",
+    "temp": "तापमान",
+    "active_alerts": "सक्रिय अलर्ट",
+    "predict_yield": "उपज का अनुमान",
+    "crop_advisor": "फसल सलाहकार",
+    "weather_forecast": "मौसम का पूर्वानुमान",
+    "market_prices": "बाजार मूल्य"
+  },
+  "predict": {
+    "title": "नया अनुमान",
+    "submit": "उपज का अनुमान लगाएं"
+  }
+}

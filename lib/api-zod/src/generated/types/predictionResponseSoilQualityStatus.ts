@@ -6,9 +6,6 @@
  * OpenAPI spec version: 0.1.0
  */
 
-/**
- * Qualitative soil rating for the chosen soil type and crop
- */
 export type PredictionResponseSoilQualityStatus =
   (typeof PredictionResponseSoilQualityStatus)[keyof typeof PredictionResponseSoilQualityStatus];
 

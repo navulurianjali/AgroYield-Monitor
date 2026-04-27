@@ -6,7 +6,13 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./anthropicConversation";
+export * from "./anthropicConversationWithMessages";
+export * from "./anthropicError";
+export * from "./anthropicMessage";
+export * from "./createAnthropicConversationBody";
 export * from "./cropComparisonPoint";
+export * from "./getWeatherParams";
 export * from "./healthStatus";
 export * from "./predictionRequest";
 export * from "./predictionRequestCrop";
@@ -17,4 +23,10 @@ export * from "./predictionResponseMessage";
 export * from "./predictionResponseRiskLevel";
 export * from "./predictionResponseSoilQualityStatus";
 export * from "./predictionResponseWeatherCondition";
+export * from "./sendAnthropicMessageBody";
+export * from "./weatherAlert";
+export * from "./weatherAlertSeverity";
+export * from "./weatherDay";
+export * from "./weatherResponse";
+export * from "./weatherResponseCurrent";
 export * from "./yieldVsRainfallPoint";

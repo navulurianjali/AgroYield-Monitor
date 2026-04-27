@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "Home",
+    "advisor": "Advisor",
+    "weather": "Weather",
+    "market": "Market",
+    "more": "More",
+    "history": "History",
+    "calculator": "Calculator",
+    "calendar": "Calendar",
+    "alerts": "Alerts"
+  },
+  "home": {
+    "greeting": "Welcome, {name}",
+    "greeting_fallback": "Welcome to AgroYield",
+    "acres_tracked": "Acres Tracked",
+    "last_yield": "Last Predicted Yield",
+    "temp": "Temperature",
+    "active_alerts": "Active Alerts",
+    "predict_yield": "Predict Yield",
+    "crop_advisor": "Crop Advisor",
+    "weather_forecast": "Weather Forecast",
+    "market_prices": "Market Prices"
+  },
+  "predict": {
+    "title": "New Prediction",
+    "submit": "Predict Yield"
+  }
+}

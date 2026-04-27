@@ -1,137 +1,120 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useT } from "@/lib/i18n";
+import { storage, Profile, HistoryEntry } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
-import { Sprout, ArrowRight, TrendingUp, CloudRain, CheckCircle, Lightbulb } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Sprout, CloudRain, Bell, ArrowRight, History, Calculator, Calendar, MapPin, UserPlus } from "lucide-react";
+import heroBanner from "@/assets/hero-banner.png";
 
 export default function Home() {
+  const { t } = useT();
+  const [, setLocation] = useLocation();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  
+  useEffect(() => {
+    setProfile(storage.getProfile());
+    setHistory(storage.getHistory());
+  }, []);
+
+  const totalAcres = storage.getPlots().reduce((acc, plot) => acc + plot.acres, 0);
+  const lastYield = history.length > 0 ? history[0].output.predictedYield : 0;
+
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden text-white selection:bg-primary selection:text-primary-foreground">
-      {/* Background Image with Dark Gradient Overlay */}
-      <div 
-        className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/farm-bg.jpg)' }}
-      />
-      <div className="fixed inset-0 z-[-1] bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-slate-900/90 backdrop-blur-[2px]" />
-
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center pt-24 pb-12 px-6 md:px-12 max-w-6xl mx-auto w-full z-10">
+    <div className="flex flex-col w-full min-h-full">
+      <div className="px-4 py-6 md:px-8 max-w-5xl mx-auto w-full space-y-8">
         
-        {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col items-center text-center space-y-8"
-        >
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5, type: "spring" }}
-            className="w-20 h-20 bg-primary/20 backdrop-blur-xl border border-primary/30 rounded-full flex items-center justify-center text-primary-foreground shadow-[0_0_40px_rgba(22,163,74,0.3)] mb-4"
-          >
-            <Sprout size={40} strokeWidth={2} className="text-green-400" />
-          </motion.div>
-
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight max-w-4xl text-white">
-            <span className="text-green-400 block mb-4 text-2xl md:text-3xl uppercase tracking-widest font-semibold">AgroYield</span>
-            Smart Crop Prediction System
+        {/* Greeting */}
+        <div className="flex flex-col space-y-1">
+          <h1 className="text-3xl font-bold text-foreground">
+            {profile?.name ? t("home.greeting").replace("{name}", profile.name) : t("home.greeting_fallback")}
           </h1>
-
-          <p className="text-xl md:text-2xl text-slate-200 max-w-2xl leading-relaxed font-light">
-            Bring precision to the field. Combine your local conditions with smart models to forecast yields and discover actionable insights.
+          <p className="text-muted-foreground font-medium text-sm flex items-center">
+            <MapPin className="w-4 h-4 mr-1 inline" /> 
+            {profile ? `${profile.village}, ${profile.district}` : "Setup profile for local insights"}
           </p>
+        </div>
 
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="pt-8 pb-16"
-          >
+        {/* Hero Banner */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative rounded-3xl overflow-hidden shadow-lg border border-border bg-white"
+        >
+          <img src={heroBanner} alt="Hero" className="w-full h-48 md:h-64 object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+            <h2 className="text-white text-2xl font-bold mb-2">Turn data into harvest</h2>
             <Link href="/predict">
-              <Button size="lg" className="h-16 px-10 text-xl rounded-full bg-green-500 hover:bg-green-400 text-slate-900 font-bold shadow-[0_0_30px_rgba(34,197,94,0.4)] border-none group transition-all">
-                Start Prediction
-                <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform" />
+              <Button className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white rounded-xl shadow-md border-none font-semibold">
+                <Sprout className="w-5 h-5 mr-2" />
+                {t("home.predict_yield")}
               </Button>
             </Link>
-          </motion.div>
-        </motion.div>
-
-        {/* Features Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
-        >
-          <FeatureCard 
-            icon={<TrendingUp className="w-8 h-8 text-yellow-400" />}
-            title="Data-Driven Yields"
-            description="Get accurate estimates based on soil type, area, temperature, and rainfall."
-            delay={0.1}
-          />
-          <FeatureCard 
-            icon={<CloudRain className="w-8 h-8 text-blue-400" />}
-            title="Weather Context"
-            description="Understand how current conditions impact your field's potential."
-            delay={0.2}
-          />
-          <FeatureCard 
-            icon={<Lightbulb className="w-8 h-8 text-amber-400" />}
-            title="Smart Insights"
-            description="Receive actionable tips and crop recommendations tailored to your land."
-            delay={0.3}
-          />
-        </motion.div>
-
-        {/* About Project */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="w-full max-w-4xl bg-slate-900/40 backdrop-blur-2xl rounded-3xl p-10 md:p-12 border border-white/10 shadow-2xl relative overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-            <Sprout className="w-64 h-64 text-white" />
           </div>
-          <h2 className="text-3xl font-bold text-white mb-6 flex items-center">
-            <CheckCircle className="w-8 h-8 mr-3 text-green-400" />
-            About Project
-          </h2>
-          <p className="text-lg text-slate-300 leading-relaxed font-light">
-            AgroYield bridges the gap between agricultural intuition and modern data science. Built as an internship-grade robust application, it empowers smallholder farmers and agronomists with clarity. We process complex environmental variables into simple, elegant dashboards—delivering calm authority and real numbers when it matters most.
-          </p>
         </motion.div>
 
-      </main>
+        {!profile && (
+          <Card className="bg-secondary/10 border-secondary/20 shadow-sm">
+            <CardContent className="p-4 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="bg-secondary/20 p-2 rounded-full">
+                  <UserPlus className="w-5 h-5 text-secondary-foreground" />
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground text-sm">Complete your profile</p>
+                  <p className="text-xs text-muted-foreground">Add land details for better predictions</p>
+                </div>
+              </div>
+              <Button size="sm" variant="outline" onClick={() => setLocation("/profile")}>Setup</Button>
+            </CardContent>
+          </Card>
+        )}
 
-      {/* Footer */}
-      <footer className="py-8 text-center text-slate-400 text-sm border-t border-white/10 bg-slate-950/50 backdrop-blur-lg z-10">
-        <p className="mb-2">© {new Date().getFullYear()} AgroYield. All rights reserved.</p>
-        <p>Developed by [Your Name]</p>
-      </footer>
+        {/* Quick Stats Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <StatCard title={t("home.acres_tracked")} value={totalAcres > 0 ? `${totalAcres} ac` : "--"} />
+          <StatCard title={t("home.last_yield")} value={lastYield > 0 ? `${Math.round(lastYield)} kg` : "--"} />
+          <StatCard title={t("home.temp")} value="28°C" />
+          <StatCard title={t("home.active_alerts")} value="2" highlight />
+        </div>
+
+        {/* Feature Grid */}
+        <h3 className="font-bold text-xl text-foreground pt-4">Tools & Services</h3>
+        <div className="grid grid-cols-2 gap-4">
+          <FeatureTile href="/history" icon={<History className="w-6 h-6 text-blue-600" />} title={t("nav.history")} />
+          <FeatureTile href="/calculator" icon={<Calculator className="w-6 h-6 text-purple-600" />} title={t("nav.calculator")} />
+          <FeatureTile href="/calendar" icon={<Calendar className="w-6 h-6 text-emerald-600" />} title={t("nav.calendar")} />
+          <FeatureTile href="/alerts" icon={<Bell className="w-6 h-6 text-orange-600" />} title={t("nav.alerts")} />
+        </div>
+      </div>
     </div>
   );
 }
 
-function FeatureCard({ icon, title, description, delay }: { icon: React.ReactNode, title: string, description: string, delay: number }) {
+function StatCard({ title, value, highlight }: { title: string, value: string, highlight?: boolean }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay, duration: 0.5 }}
-    >
-      <Card className="bg-slate-900/40 backdrop-blur-xl border-white/10 h-full hover:bg-slate-800/60 transition-colors">
-        <CardContent className="p-8">
-          <div className="w-14 h-14 bg-slate-800 rounded-2xl flex items-center justify-center mb-6 border border-white/5 shadow-inner">
+    <Card className={`shadow-sm ${highlight ? 'bg-accent/10 border-accent/20' : 'bg-white'}`}>
+      <CardContent className="p-4 flex flex-col items-start justify-center gap-1">
+        <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">{title}</p>
+        <p className={`text-2xl font-bold ${highlight ? 'text-accent-foreground' : 'text-foreground'}`}>{value}</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function FeatureTile({ href, icon, title }: { href: string, icon: React.ReactNode, title: string }) {
+  return (
+    <Link href={href}>
+      <Card className="hover:bg-muted/50 transition-colors shadow-sm border-border h-full cursor-pointer">
+        <CardContent className="p-5 flex flex-col items-center justify-center text-center gap-3">
+          <div className="bg-muted p-3 rounded-full">
             {icon}
           </div>
-          <h3 className="text-xl font-semibold text-white mb-3">{title}</h3>
-          <p className="text-slate-400 leading-relaxed">{description}</p>
+          <span className="font-semibold text-foreground text-sm">{title}</span>
         </CardContent>
       </Card>
-    </motion.div>
+    </Link>
   );
 }

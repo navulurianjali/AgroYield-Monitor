@@ -1,30 +1,34 @@
 import React, { useEffect } from "react";
 import { useLocation } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
   Sprout, Thermometer, Droplets, Mountain, CloudRain, CheckCircle2, 
   AlertTriangle, AlertCircle, TrendingUp, Lightbulb, Activity, ArrowLeft, RefreshCw
 } from "lucide-react";
 import { 
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, 
-  ResponsiveContainer, AreaChart, Area, BarChart, Bar, Cell 
+  AreaChart, Area, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer 
 } from "recharts";
 
 import { usePredictionContext } from "@/lib/prediction-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { storage } from "@/lib/storage";
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
-  const { prediction } = usePredictionContext();
+  const { prediction, setPrediction } = usePredictionContext();
 
   useEffect(() => {
     if (!prediction) {
-      setLocation("/predict");
+      const history = storage.getHistory();
+      if (history.length > 0) {
+        setPrediction(history[0].output);
+      } else {
+        setLocation("/predict");
+      }
     }
-  }, [prediction, setLocation]);
+  }, [prediction, setLocation, setPrediction]);
 
   if (!prediction) return null;
 
@@ -35,207 +39,183 @@ export default function Dashboard() {
     yieldVsRainfall, cropComparison
   } = prediction;
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col relative overflow-x-hidden text-slate-100 pb-16">
-      {/* Background Image with Dark Gradient Overlay */}
-      <div 
-        className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/farm-bg.jpg)' }}
-      />
-      <div className="fixed inset-0 z-[-1] bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-slate-900/95 backdrop-blur-[10px]" />
-
-      <div className="px-6 py-6 md:px-12 max-w-7xl mx-auto w-full z-10 flex-1">
-        
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-          <div>
-            <Button variant="ghost" onClick={() => setLocation("/predict")} className="text-slate-400 hover:text-white hover:bg-white/10 -ml-4 mb-2">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              New Prediction
-            </Button>
-            <h1 className="text-3xl font-bold text-white tracking-tight">Yield Dashboard</h1>
-            <p className="text-slate-400 mt-1">Comprehensive analysis for {area} acres of {crop}</p>
-          </div>
-          <Button 
-            onClick={() => setLocation("/predict")}
-            className="bg-slate-800 hover:bg-slate-700 text-white border border-white/10 rounded-full px-6"
-          >
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Recalculate
+    <div className="w-full max-w-5xl mx-auto px-4 py-6 md:px-8 space-y-6">
+      
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <Button variant="ghost" onClick={() => setLocation("/predict")} className="text-muted-foreground hover:text-foreground -ml-4 mb-1">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            New Prediction
           </Button>
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">Yield Dashboard</h1>
+          <p className="text-muted-foreground mt-1 text-sm">Comprehensive analysis for {area} acres of {crop}</p>
+        </div>
+        <Button 
+          onClick={() => setLocation("/predict")}
+          variant="outline"
+          className="rounded-full shadow-sm"
+        >
+          <RefreshCw className="w-4 h-4 mr-2" />
+          Recalculate
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Top Hero Highlight */}
+        <div className="col-span-1 lg:col-span-8">
+          <Card className="bg-white border-border shadow-sm overflow-hidden h-full">
+            <div className="h-1 bg-primary w-full" />
+            <CardContent className="p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-8 h-full">
+              <div className="flex-1 w-full text-center md:text-left">
+                <Badge 
+                  className={`mb-4 px-3 py-1 rounded-full text-xs font-semibold ${
+                    message === "Good conditions" 
+                      ? "bg-emerald-100 text-emerald-800" 
+                      : message === "Moderate conditions"
+                      ? "bg-amber-100 text-amber-800"
+                      : "bg-red-100 text-red-800"
+                  }`}
+                >
+                  {message === "Good conditions" && <CheckCircle2 className="w-3 h-3 mr-1.5 inline" />}
+                  {message === "Moderate conditions" && <AlertTriangle className="w-3 h-3 mr-1.5 inline" />}
+                  {message === "Poor conditions" && <AlertCircle className="w-3 h-3 mr-1.5 inline" />}
+                  {message}
+                </Badge>
+                <p className="text-muted-foreground font-medium tracking-wide uppercase text-xs mb-1">Estimated Yield Output</p>
+                <div className="text-5xl md:text-7xl font-extrabold text-foreground tracking-tighter">
+                  {predictedYield.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  <span className="text-2xl md:text-3xl text-muted-foreground font-normal ml-2">kg</span>
+                </div>
+              </div>
+
+              <div className="w-full md:w-56 flex flex-col gap-2 shrink-0">
+                <div className="bg-muted rounded-xl p-4 border border-border">
+                  <p className="text-muted-foreground text-xs mb-1 font-semibold uppercase">Condition Score</p>
+                  <div className="flex items-end justify-between mb-2">
+                    <span className="text-2xl font-bold text-foreground">{score}</span>
+                    <span className="text-muted-foreground text-xs pb-1">/ 100</span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-border overflow-hidden">
+                    <div
+                      className={`h-full transition-all ${
+                        score > 75 ? "bg-emerald-500" : score > 40 ? "bg-amber-500" : "bg-red-500"
+                      }`}
+                      style={{ width: `${Math.max(0, Math.min(100, score))}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
-        >
-          {/* Top Hero Highlight */}
-          <motion.div variants={itemVariants} className="col-span-1 lg:col-span-8">
-            <Card className="bg-slate-900/60 backdrop-blur-2xl border-white/10 shadow-2xl overflow-hidden h-full">
-              <div className="h-1 bg-gradient-to-r from-green-500 to-green-300 w-full" />
-              <CardContent className="p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 h-full">
-                <div className="flex-1 w-full text-center md:text-left">
-                  <Badge 
-                    className={`mb-6 px-4 py-1.5 rounded-full text-sm font-medium ${
-                      message === "Good conditions" 
-                        ? "bg-green-500/20 text-green-300 border border-green-500/30" 
-                        : message === "Moderate conditions"
-                        ? "bg-yellow-500/20 text-yellow-300 border border-yellow-500/30"
-                        : "bg-red-500/20 text-red-300 border border-red-500/30"
-                    }`}
-                  >
-                    {message === "Good conditions" && <CheckCircle2 className="w-4 h-4 mr-2 inline" />}
-                    {message === "Moderate conditions" && <AlertTriangle className="w-4 h-4 mr-2 inline" />}
-                    {message === "Poor conditions" && <AlertCircle className="w-4 h-4 mr-2 inline" />}
-                    {message}
-                  </Badge>
-                  <p className="text-slate-400 font-medium tracking-wide uppercase text-sm mb-2">Estimated Yield Output</p>
-                  <div className="text-6xl md:text-8xl font-extrabold text-white tracking-tighter">
-                    {predictedYield.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-                    <span className="text-3xl md:text-4xl text-slate-500 font-normal ml-3">kg</span>
-                  </div>
-                </div>
+        {/* Breakdown Stats */}
+        <div className="col-span-1 lg:col-span-4">
+          <Card className="bg-white border-border shadow-sm h-full flex flex-col">
+            <CardHeader className="pb-2 pt-6 px-6">
+              <CardTitle className="text-base font-semibold text-foreground flex items-center">
+                <Activity className="w-4 h-4 mr-2 text-primary" />
+                Yield Drivers
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 flex flex-col justify-center space-y-3 px-6 pb-6">
+              <BreakdownRow icon={<Sprout className="w-4 h-4 text-emerald-600" />} label="Base Yield" value={breakdown.baseYield} />
+              <BreakdownRow icon={<Droplets className="w-4 h-4 text-blue-500" />} label="Rainfall Effect" value={breakdown.rainfallBonus} isBonus />
+              <BreakdownRow icon={<Mountain className="w-4 h-4 text-amber-700" />} label="Soil Effect" value={breakdown.soilBonus} isBonus />
+              <BreakdownRow icon={<Thermometer className="w-4 h-4 text-orange-500" />} label="Temp Effect" value={breakdown.temperatureBonus} isBonus />
+            </CardContent>
+          </Card>
+        </div>
 
-                <div className="w-full md:w-64 flex flex-col gap-3 shrink-0">
-                  <div className="bg-slate-800/50 rounded-2xl p-5 border border-white/5">
-                    <p className="text-slate-400 text-sm mb-2">Condition Score</p>
-                    <div className="flex items-end justify-between mb-3">
-                      <span className="text-3xl font-bold text-white">{score}</span>
-                      <span className="text-slate-500 text-sm pb-1">/ 100</span>
-                    </div>
-                    <Progress value={score} className="h-2 bg-slate-700" indicatorClassName={
-                      score > 75 ? "bg-green-500" : score > 40 ? "bg-yellow-500" : "bg-red-500"
-                    } />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+        {/* KPI Row */}
+        <div className="col-span-1 lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <KPICard title="Risk Level" value={riskLevel} icon={<AlertTriangle className={`w-5 h-5 ${riskLevel === "Low" ? "text-emerald-600" : riskLevel === "Medium" ? "text-amber-600" : "text-red-600"}`} />} />
+          <KPICard title="Soil Status" value={soilQualityStatus} icon={<Mountain className="w-5 h-5 text-amber-600" />} />
+          <KPICard title="Weather Condition" value={weatherCondition} icon={<CloudRain className="w-5 h-5 text-blue-500" />} />
+          <KPICard title="Target Crop" value={crop} icon={<Sprout className="w-5 h-5 text-emerald-600" />} />
+        </div>
 
-          {/* Breakdown Stats */}
-          <motion.div variants={itemVariants} className="col-span-1 lg:col-span-4">
-            <Card className="bg-slate-900/60 backdrop-blur-2xl border-white/10 shadow-xl h-full flex flex-col">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg font-semibold text-white flex items-center">
-                  <Activity className="w-5 h-5 mr-2 text-blue-400" />
-                  Yield Drivers
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex-1 flex flex-col justify-center space-y-4">
-                <BreakdownRow icon={<Sprout className="w-5 h-5 text-green-400" />} label="Base Yield" value={breakdown.baseYield} />
-                <BreakdownRow icon={<Droplets className="w-5 h-5 text-blue-400" />} label="Rainfall Effect" value={breakdown.rainfallBonus} isBonus />
-                <BreakdownRow icon={<Mountain className="w-5 h-5 text-amber-600" />} label="Soil Effect" value={breakdown.soilBonus} isBonus />
-                <BreakdownRow icon={<Thermometer className="w-5 h-5 text-orange-400" />} label="Temp Effect" value={breakdown.temperatureBonus} isBonus />
-              </CardContent>
-            </Card>
-          </motion.div>
+        {/* Charts Row */}
+        <div className="col-span-1 lg:col-span-6">
+          <Card className="bg-white border-border shadow-sm h-[350px] flex flex-col">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base font-semibold text-foreground flex items-center">
+                <TrendingUp className="w-4 h-4 mr-2 text-primary" />
+                Yield vs. Rainfall
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 min-h-0 pb-4 pl-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={yieldVsRainfall} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="colorYield" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.2}/>
+                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                  <XAxis dataKey="rainfall" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(val) => `${val/1000}k`} />
+                  <RechartsTooltip 
+                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', color: 'hsl(var(--foreground))', borderRadius: '8px', fontSize: '12px' }}
+                  />
+                  <Area type="monotone" dataKey="yield" stroke="hsl(var(--primary))" strokeWidth={2} fillOpacity={1} fill="url(#colorYield)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </div>
 
-          {/* KPI Row */}
-          <motion.div variants={itemVariants} className="col-span-1 lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-            <KPICard title="Risk Level" value={riskLevel} icon={<AlertTriangle className={`w-6 h-6 ${riskLevel === "Low" ? "text-green-400" : riskLevel === "Medium" ? "text-yellow-400" : "text-red-400"}`} />} />
-            <KPICard title="Soil Status" value={soilQualityStatus} icon={<Mountain className="w-6 h-6 text-amber-500" />} />
-            <KPICard title="Weather Condition" value={weatherCondition} icon={<CloudRain className="w-6 h-6 text-blue-400" />} />
-            <KPICard title="Target Crop" value={crop} icon={<Sprout className="w-6 h-6 text-green-400" />} />
-          </motion.div>
+        <div className="col-span-1 lg:col-span-6">
+          <Card className="bg-white border-border shadow-sm h-[350px] flex flex-col">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base font-semibold text-foreground flex items-center">
+                <Sprout className="w-4 h-4 mr-2 text-accent" />
+                Crop Alternatives
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 min-h-0 pb-4 pl-0">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={cropComparison} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                  <XAxis dataKey="crop" stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(val) => `${val/1000}k`} />
+                  <RechartsTooltip 
+                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', color: 'hsl(var(--foreground))', borderRadius: '8px', fontSize: '12px' }}
+                    cursor={{ fill: 'hsl(var(--muted))' }}
+                  />
+                  <Bar dataKey="yield" radius={[4, 4, 0, 0]}>
+                    {cropComparison.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.crop === crop ? 'hsl(var(--primary))' : 'hsl(var(--secondary))'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </div>
 
-          {/* Charts Row */}
-          <motion.div variants={itemVariants} className="col-span-1 lg:col-span-6">
-            <Card className="bg-slate-900/60 backdrop-blur-2xl border-white/10 shadow-xl h-[400px] flex flex-col">
-              <CardHeader>
-                <CardTitle className="text-lg font-semibold text-white flex items-center">
-                  <TrendingUp className="w-5 h-5 mr-2 text-green-400" />
-                  Yield vs. Rainfall Projection
-                </CardTitle>
-                <CardDescription className="text-slate-400">Estimated yield across varying rainfall levels.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1 min-h-0 pb-6 pl-0">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={yieldVsRainfall} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="colorYield" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#22c55e" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#22c55e" stopOpacity={0}/>
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                    <XAxis dataKey="rainfall" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `${val/1000}k`} />
-                    <RechartsTooltip 
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#fff', borderRadius: '8px' }}
-                      itemStyle={{ color: '#22c55e' }}
-                    />
-                    <Area type="monotone" dataKey="yield" stroke="#22c55e" strokeWidth={3} fillOpacity={1} fill="url(#colorYield)" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-          </motion.div>
+        {/* Smart Insights Row */}
+        <div className="col-span-1 lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+          <InsightCard 
+            icon={<Sprout className="w-6 h-6 text-primary" />}
+            title="Recommended Crop"
+            content={recommendedCrop}
+            highlight
+          />
+          <InsightCard 
+            icon={<TrendingUp className="w-6 h-6 text-blue-600" />}
+            title="Farming Suggestion"
+            content={farmingSuggestion}
+          />
+          <InsightCard 
+            icon={<Lightbulb className="w-6 h-6 text-amber-500" />}
+            title="Improvement Tip"
+            content={improvementTip}
+          />
+        </div>
 
-          <motion.div variants={itemVariants} className="col-span-1 lg:col-span-6">
-            <Card className="bg-slate-900/60 backdrop-blur-2xl border-white/10 shadow-xl h-[400px] flex flex-col">
-              <CardHeader>
-                <CardTitle className="text-lg font-semibold text-white flex items-center">
-                  <Sprout className="w-5 h-5 mr-2 text-yellow-400" />
-                  Crop Alternatives
-                </CardTitle>
-                <CardDescription className="text-slate-400">Yield comparison under current field conditions.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1 min-h-0 pb-6 pl-0">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={cropComparison} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                    <XAxis dataKey="crop" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(val) => `${val/1000}k`} />
-                    <RechartsTooltip 
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#fff', borderRadius: '8px' }}
-                      cursor={{ fill: '#ffffff05' }}
-                    />
-                    <Bar dataKey="yield" radius={[6, 6, 0, 0]}>
-                      {cropComparison.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.crop === crop ? '#22c55e' : '#3b82f6'} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          {/* Smart Insights Row */}
-          <motion.div variants={itemVariants} className="col-span-1 lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
-            <InsightCard 
-              icon={<Sprout className="w-8 h-8 text-green-400" />}
-              title="Recommended Crop"
-              content={recommendedCrop}
-              highlight
-            />
-            <InsightCard 
-              icon={<TrendingUp className="w-8 h-8 text-blue-400" />}
-              title="Farming Suggestion"
-              content={farmingSuggestion}
-            />
-            <InsightCard 
-              icon={<Lightbulb className="w-8 h-8 text-yellow-400" />}
-              title="Improvement Tip"
-              content={improvementTip}
-            />
-          </motion.div>
-
-        </motion.div>
       </div>
     </div>
   );
@@ -243,14 +223,14 @@ export default function Dashboard() {
 
 function KPICard({ title, value, icon }: { title: string, value: string, icon: React.ReactNode }) {
   return (
-    <Card className="bg-slate-900/60 backdrop-blur-2xl border-white/10 shadow-lg">
-      <CardContent className="p-6 flex items-center space-x-4">
-        <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center border border-white/5">
+    <Card className="bg-white border-border shadow-sm">
+      <CardContent className="p-4 flex items-center gap-3">
+        <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center shrink-0">
           {icon}
         </div>
         <div>
-          <p className="text-sm font-medium text-slate-400">{title}</p>
-          <p className="text-lg font-bold text-white tracking-wide">{value}</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase">{title}</p>
+          <p className="text-base font-bold text-foreground">{value}</p>
         </div>
       </CardContent>
     </Card>
@@ -259,11 +239,13 @@ function KPICard({ title, value, icon }: { title: string, value: string, icon: R
 
 function InsightCard({ title, content, icon, highlight }: { title: string, content: string, icon: React.ReactNode, highlight?: boolean }) {
   return (
-    <Card className={`bg-slate-900/60 backdrop-blur-2xl border-white/10 shadow-lg h-full ${highlight ? 'border-green-500/30 bg-slate-800/80 shadow-[0_0_20px_rgba(34,197,94,0.1)]' : ''}`}>
-      <CardContent className="p-8">
-        <div className="mb-4">{icon}</div>
-        <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
-        <p className="text-slate-300 leading-relaxed text-sm">{content}</p>
+    <Card className={`shadow-sm h-full ${highlight ? 'border-primary/40 bg-primary/5' : 'bg-white border-border'}`}>
+      <CardContent className="p-6 flex flex-col h-full">
+        <div className="flex items-center gap-2 mb-3">
+          {icon}
+          <h3 className="text-sm font-bold text-foreground">{title}</h3>
+        </div>
+        <p className="text-muted-foreground text-sm leading-relaxed flex-1">{content}</p>
       </CardContent>
     </Card>
   );
@@ -272,13 +254,13 @@ function InsightCard({ title, content, icon, highlight }: { title: string, conte
 function BreakdownRow({ icon, label, value, isBonus }: { icon: React.ReactNode, label: string, value: number, isBonus?: boolean }) {
   const isPositive = value >= 0;
   return (
-    <div className="flex items-center justify-between p-4 rounded-xl bg-slate-800/50 border border-white/5">
+    <div className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
       <div className="flex items-center">
-        <div className="mr-3">{icon}</div>
-        <span className="text-slate-300 font-medium">{label}</span>
+        <div className="mr-2">{icon}</div>
+        <span className="text-foreground text-sm font-medium">{label}</span>
       </div>
-      <span className={`font-bold text-lg ${isBonus ? (isPositive ? 'text-green-400' : 'text-red-400') : 'text-white'}`}>
-        {isBonus && isPositive ? '+' : ''}{value.toLocaleString()} <span className="text-sm font-normal opacity-70">kg</span>
+      <span className={`font-bold text-sm ${isBonus ? (isPositive ? 'text-emerald-600' : 'text-red-600') : 'text-foreground'}`}>
+        {isBonus && isPositive ? '+' : ''}{value.toLocaleString()} <span className="font-normal opacity-70 text-xs">kg</span>
       </span>
     </div>
   );

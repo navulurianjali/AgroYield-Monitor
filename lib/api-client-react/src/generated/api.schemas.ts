@@ -74,9 +74,6 @@ export type PredictionResponseBreakdown = {
   temperatureBonus: number;
 };
 
-/**
- * Qualitative soil rating for the chosen soil type and crop
- */
 export type PredictionResponseSoilQualityStatus =
   (typeof PredictionResponseSoilQualityStatus)[keyof typeof PredictionResponseSoilQualityStatus];
 
@@ -87,9 +84,6 @@ export const PredictionResponseSoilQualityStatus = {
   Poor: "Poor",
 } as const;
 
-/**
- * Combined weather rating from rainfall and temperature
- */
 export type PredictionResponseWeatherCondition =
   (typeof PredictionResponseWeatherCondition)[keyof typeof PredictionResponseWeatherCondition];
 
@@ -99,9 +93,6 @@ export const PredictionResponseWeatherCondition = {
   Harsh: "Harsh",
 } as const;
 
-/**
- * Overall risk level for the predicted yield
- */
 export type PredictionResponseRiskLevel =
   (typeof PredictionResponseRiskLevel)[keyof typeof PredictionResponseRiskLevel];
 
@@ -124,20 +115,100 @@ export interface PredictionResponse {
   breakdown: PredictionResponseBreakdown;
   crop: string;
   area: number;
-  /** Qualitative soil rating for the chosen soil type and crop */
   soilQualityStatus: PredictionResponseSoilQualityStatus;
-  /** Combined weather rating from rainfall and temperature */
   weatherCondition: PredictionResponseWeatherCondition;
-  /** Overall risk level for the predicted yield */
   riskLevel: PredictionResponseRiskLevel;
-  /** Crop best suited to the provided field conditions */
   recommendedCrop: string;
-  /** Short, actionable farming suggestion */
   farmingSuggestion: string;
-  /** Specific tip to improve the predicted yield */
   improvementTip: string;
-  /** Yield projection across a sweep of rainfall values for the same field */
   yieldVsRainfall: YieldVsRainfallPoint[];
-  /** Estimated yield for each supported crop given the same field conditions */
   cropComparison: CropComparisonPoint[];
 }
+
+export interface WeatherDay {
+  /** ISO date (YYYY-MM-DD) */
+  date: string;
+  /** Human-friendly day label (e.g. Mon, Tue) */
+  label: string;
+  tempMin: number;
+  tempMax: number;
+  /** Total rainfall (mm) for the day */
+  rainfall: number;
+  humidity: number;
+  /** Wind speed (m/s) */
+  windSpeed: number;
+  /** Short text condition (e.g. "light rain") */
+  condition: string;
+  /** OpenWeatherMap icon code */
+  icon: string;
+}
+
+export type WeatherAlertSeverity =
+  (typeof WeatherAlertSeverity)[keyof typeof WeatherAlertSeverity];
+
+export const WeatherAlertSeverity = {
+  info: "info",
+  warning: "warning",
+  danger: "danger",
+} as const;
+
+export interface WeatherAlert {
+  title: string;
+  message: string;
+  severity: WeatherAlertSeverity;
+}
+
+export type WeatherResponseCurrent = {
+  temp: number;
+  condition: string;
+  icon: string;
+  humidity: number;
+  windSpeed: number;
+  rainfallToday: number;
+};
+
+export interface WeatherResponse {
+  location: string;
+  current: WeatherResponseCurrent;
+  forecast: WeatherDay[];
+  alerts: WeatherAlert[];
+}
+
+export interface AnthropicConversation {
+  id: number;
+  title: string;
+  createdAt: string;
+}
+
+export interface AnthropicMessage {
+  id: number;
+  conversationId: number;
+  role: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface CreateAnthropicConversationBody {
+  title: string;
+}
+
+export interface SendAnthropicMessageBody {
+  content: string;
+}
+
+export interface AnthropicConversationWithMessages {
+  id: number;
+  title: string;
+  createdAt: string;
+  messages: AnthropicMessage[];
+}
+
+export interface AnthropicError {
+  error: string;
+}
+
+export type GetWeatherParams = {
+  lat: number;
+  lon: number;
+  crop?: string;
+};

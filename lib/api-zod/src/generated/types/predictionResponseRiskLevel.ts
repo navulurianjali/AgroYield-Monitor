@@ -6,9 +6,6 @@
  * OpenAPI spec version: 0.1.0
  */
 
-/**
- * Overall risk level for the predicted yield
- */
 export type PredictionResponseRiskLevel =
   (typeof PredictionResponseRiskLevel)[keyof typeof PredictionResponseRiskLevel];
 

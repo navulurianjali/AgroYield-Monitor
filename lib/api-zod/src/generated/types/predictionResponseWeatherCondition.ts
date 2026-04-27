@@ -6,9 +6,6 @@
  * OpenAPI spec version: 0.1.0
  */
 
-/**
- * Combined weather rating from rainfall and temperature
- */
 export type PredictionResponseWeatherCondition =
   (typeof PredictionResponseWeatherCondition)[keyof typeof PredictionResponseWeatherCondition];
 

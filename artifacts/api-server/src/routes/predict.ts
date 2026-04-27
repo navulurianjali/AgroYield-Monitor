@@ -288,6 +288,7 @@ router.post("/predict", (req, res) => {
   });
 
   res.json(response);
+  return;
 });
 
 export default router;

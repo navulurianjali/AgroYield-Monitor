@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "హோம்",
+    "advisor": "సలహాదారు",
+    "weather": "వాతావరణం",
+    "market": "మార్కెట్",
+    "more": "మరిన్ని",
+    "history": "చరిత్ర",
+    "calculator": "క్యాలిక్యులేటర్",
+    "calendar": "క్యాలెండర్",
+    "alerts": "అలర్ట్స్"
+  },
+  "home": {
+    "greeting": "స్వాగతం, {name}",
+    "greeting_fallback": "AgroYield కి స్వాగతం",
+    "acres_tracked": "ట్రాక్ చేయబడిన ఎకరాలు",
+    "last_yield": "చివరి అంచనా దిగుబడి",
+    "temp": "ఉష్ణోగ్రత",
+    "active_alerts": "క్రియాశీల అలర్ట్స్",
+    "predict_yield": "దిగుబడిని అంచనా వేయండి",
+    "crop_advisor": "పంట సలహాదారు",
+    "weather_forecast": "వాతావరణ సూచన",
+    "market_prices": "మార్కెట్ ధరలు"
+  },
+  "predict": {
+    "title": "కొత్త అంచనా",
+    "submit": "దిగుబడిని అంచనా వేయండి"
+  }
+}
